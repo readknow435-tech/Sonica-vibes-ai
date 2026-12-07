@@ -21,6 +21,17 @@
  <div id="singleBox"><label>البرومبت العام<textarea id="globalPrompt" rows="3" placeholder="اكتب وصف الحركة..."></textarea></label></div>
  <div id="multiBox" hidden><label>برومبتات المشاهد<textarea id="scenePrompts" rows="7" placeholder="برومبت المشهد الأول\n---\nبرومبت المشهد الثاني"></textarea></label><label>طريقة التقسيم<select id="splitMode"><option value="auto">تلقائي</option><option value="line">كل سطر</option><option value="blank">كل فقرة</option><option value="sep">فاصل ---</option><option value="num">ترقيم المشاهد</option></select></label><label class="check"><input id="useFallback" type="checkbox" checked> استخدم البرومبت الاحتياطي إذا نقص العدد</label><label>البرومبت الاحتياطي<textarea id="fallbackPrompt" rows="2"></textarea></label></div>
  <button id="addImages" class="primary">إضافة الصور إلى الطابور</button>
+
+  <section class="ai-panel">
+    <h3>✨ الذكاء الاصطناعي لترتيب الصور وصناعة البرومبتات</h3>
+    <p class="muted">حلّل الصور بصرياً، رتّبها حسب تسلسل القصة، واكتب برومبت حركة مستقلاً لكل مشهد.</p>
+    <label>مفتاح Gemini API<input id="aiKey" type="password" autocomplete="off" placeholder="ألصق مفتاح API هنا"></label>
+    <label>نموذج الذكاء الاصطناعي<input id="aiModel" value="gemini-2.5-flash"></label>
+    <label>سياق القصة أو وصف الفيديو (اختياري)<textarea id="aiContext" rows="3" placeholder="مثلاً: قصة رعب داخل مكتبة مهجورة، حافظ على نفس الشخصيات وتسلسل الأحداث..."></textarea></label>
+    <button id="analyzeImages" class="primary">حلّل ورتّب الصور بالذكاء الاصطناعي</button>
+    <p id="aiStatus" class="notice" aria-live="polite">أضف الصور أولاً، ثم أدخل مفتاح Gemini API.</p>
+  </section>
+
 </section>
 <section class="card" id="textCard" hidden><h2>2. أضف البرومبتات</h2><label>كل سطر يمثل مهمة<textarea id="bulkPrompts" rows="7" placeholder="مشهد أول\nمشهد ثانٍ"></textarea></label><button id="addPrompts" class="primary">إضافة للطابور</button></section>
 <section class="card"><div class="heading"><h2>3. الطابور <span id="count" class="count">0</span></h2><button id="sort" class="secondary">ترتيب الصور</button></div><div class="progress"><div id="progressBar"></div></div><p id="progressText" class="muted">0 مهمة</p><div id="queue"></div><p id="empty" class="empty">الطابور فارغ. أضف صوراً أو برومبتات للبدء.</p><button id="clear" class="danger">مسح الطابور</button></section>
