@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101322"><meta name="description" content="إدارة مشاهد وبرومبتات Sonic Vibes AI">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Sonic Vibes AI — Web</title>
+</head>
+<body>
+<header><div class="brand"><div class="mark">SV</div><div><h1>SONIC VIBES <b>AI</b></h1><p>جهّز مشاهدك وبرومبتاتك في مكان واحد</p></div></div><span class="local">يعمل محلياً</span></header>
+<main>
+<section class="card">
+ <h2>1. إعداد المشروع</h2>
+ <label>اسم المشروع<input id="project" placeholder="مثلاً: قصة المكتبة"></label>
+ <label>نوع الإنشاء<select id="mode"><option value="i2v">صورة ← فيديو</option><option value="t2v">نص ← فيديو</option><option value="t2i">نص ← صورة</option></select></label>
+</section>
+<section class="card" id="imagesCard">
+ <h2>2. أضف الصور</h2><label class="upload">اختَر الصور من هاتفك<input id="images" type="file" accept="image/*" multiple></label>
+ <p class="muted">تُرتّب الصور حسب الاسم (001، 002...). الصور تبقى في جهازك.</p>
+ <label>طريقة البرومبت<select id="promptMode"><option value="single">برومبت واحد لكل الصور</option><option value="perScene">برومبت مستقل لكل مشهد</option></select></label>
+ <div id="singleBox"><label>البرومبت العام<textarea id="globalPrompt" rows="3" placeholder="اكتب وصف الحركة..."></textarea></label></div>
+ <div id="multiBox" hidden><label>برومبتات المشاهد<textarea id="scenePrompts" rows="7" placeholder="برومبت المشهد الأول\n---\nبرومبت المشهد الثاني"></textarea></label><label>طريقة التقسيم<select id="splitMode"><option value="auto">تلقائي</option><option value="line">كل سطر</option><option value="blank">كل فقرة</option><option value="sep">فاصل ---</option><option value="num">ترقيم المشاهد</option></select></label><label class="check"><input id="useFallback" type="checkbox" checked> استخدم البرومبت الاحتياطي إذا نقص العدد</label><label>البرومبت الاحتياطي<textarea id="fallbackPrompt" rows="2"></textarea></label></div>
+ <button id="addImages" class="primary">إضافة الصور إلى الطابور</button>
+</section>
+<section class="card" id="textCard" hidden><h2>2. أضف البرومبتات</h2><label>كل سطر يمثل مهمة<textarea id="bulkPrompts" rows="7" placeholder="مشهد أول\nمشهد ثانٍ"></textarea></label><button id="addPrompts" class="primary">إضافة للطابور</button></section>
+<section class="card"><div class="heading"><h2>3. الطابور <span id="count" class="count">0</span></h2><button id="sort" class="secondary">ترتيب الصور</button></div><div class="progress"><div id="progressBar"></div></div><p id="progressText" class="muted">0 مهمة</p><div id="queue"></div><p id="empty" class="empty">الطابور فارغ. أضف صوراً أو برومبتات للبدء.</p><button id="clear" class="danger">مسح الطابور</button></section>
+<section class="card"><h2>4. إعدادات التنزيل والتشغيل</h2><label>طريقة ربط الصورة<select id="attachMethod"><option value="frame">Start frame</option><option value="ingredients">Ingredients</option></select></label><div class="two"><label>أقل تأخير (ثانية)<input id="delayMin" type="number" min="0" value="2"></label><label>أقصى تأخير (ثانية)<input id="delayMax" type="number" min="0" value="5"></label></div><label>مهلة انتظار النتيجة (ثانية)<input id="genTimeout" type="number" min="30" value="300"></label><label>عدد النسخ المتوقعة<input id="expectCount" type="number" min="1" max="8" value="1"></label><label>إعادة المحاولة<input id="retries" type="number" min="0" max="5" value="1"></label><label>مجلد التنزيل الرئيسي<input id="rootFolder" value="SonicVibes"></label><label class="check"><input id="autoDownload" type="checkbox" checked> تنزيل تلقائي من خلال الإضافة</label><label class="check"><input id="downloadAll" type="checkbox"> تنزيل كل النسخ</label><label class="check"><input id="reloadBetween" type="checkbox"> تحديث صفحة Vibes بين المهام</label></section>
+<section class="card"><h2>5. نقل المهام إلى الإضافة</h2><p class="muted">صدّر ملف المشروع، ثم افتح إضافة Sonic Vibes AI في متصفح يدعم إضافات Chrome، واستورد ملف JSON من زر الاستيراد. الإضافة هي التي تنفّذ الإنشاء على Vibes.</p><div class="actions"><button id="export" class="primary">تصدير المشروع للإضافة (JSON)</button><button id="exportTxt" class="secondary">تصدير البرومبتات فقط</button><label class="upload secondary">استيراد مشروع JSON<input id="import" type="file" accept=".json,application/json"></label></div><p id="notice" class="notice" aria-live="polite"></p></section>
+<section class="card"><h2>طريقة التشغيل</h2><ol><li>أضف الصور أو البرومبتات في الموقع.</li><li>صدّر المشروع بصيغة JSON.</li><li>افتح Vibes وسجّل الدخول، ثم افتح إضافة Sonic Vibes AI.</li><li>من الإضافة اضغط «استيراد» واختر ملف JSON.</li><li>راجع الطابور واضغط «ابدأ» أو «جرّب مشهد واحد».</li></ol><p class="muted">الموقع لا يرسل مهاماً إلى Vibes وحده؛ هذا يتطلب الإضافة المساعدة. Chrome العادي على أندرويد لا يدعم إضافات Chrome. يمكنك تجهيز المشروع من الهاتف ثم تشغيله على متصفح كمبيوتر يدعم الإضافة.</p></section>
+</main><footer>Sonic Vibes AI · لا يتم رفع صورك إلى خادم من هذا الموقع</footer>
+<script src="app.js"></script>
+</body></html>
